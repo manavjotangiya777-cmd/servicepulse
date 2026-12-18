@@ -24,6 +24,8 @@ GET /api/usage serves cleaned rows, services, dates and notes. The server reads 
 
 ## Verification
 
+Cloudflare Workers serves the public folder and routes /api/usage to worker.js. Both runtimes use the same cleaning function. To redeploy from an authorized Cloudflare account run `npx wrangler deploy` from the repository root.
+
 usage.test.js checks collisions, totals, partial fields, weighted rates, zero traffic and window comparisons. To check the UI, select web-gateway on Oct 19 alone for the empty state, reset, then search for a region. The table should narrow while the summary stays unchanged.
 
 With more time I would add a source reconciliation view showing how disputed records affect each total.

@@ -2,6 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {clean} from './usage.js'
+import worker from './worker.js'
+test('Cloudflare API matches the local dataset',async()=>{
+  const response=await worker.fetch(new Request('https://example.org/api/usage'))
+  assert.deepEqual(await response.json(),clean(raw))
+})
 import {summarize,change} from './public/metrics.js'
 
 const raw = JSON.parse(readFileSync(new URL('data/service-usage.json',import.meta.url)))
