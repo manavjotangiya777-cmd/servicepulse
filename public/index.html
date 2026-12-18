@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServicePulse · Operations</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body><header><nav><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#56e6c3"/><path d="M4 18h6l4-10 6 18 4-10h6" stroke="#103339" stroke-width="2.7" stroke-linejoin="round" fill="none"/></svg>ServicePulse <span>Operations</span><button id="quality">Data notes</button></nav></header>
+<main><div class="top"><h1>Service overview</h1><section><select id="service" aria-label="Service"><option value="">All services</option></select>
+<input type="date" id="start" aria-label="From"> – <input type="date" id="end" aria-label="Through"><button id="reset">Reset</button></section></div>
+<div id="message" role="status">Loading usage…</div>
+<div id="dashboard" hidden>
+<aside id="alert"></aside><div id="cards"></div>
+<div class="charts"><article><div class="between"><h2>Daily trend</h2><select id="metric" aria-label="Chart metric"><option value="rate">Error rate</option><option value="requests">Requests</option><option value="errors">Errors</option><option value="cost">Cost (USD)</option></select></div>
+<div id="plot"></div><div id="detail" aria-live="polite"></div></article>
+<article><h2 id="rankTitle"></h2><div id="ranking"></div></article></div>
+<article><div class="between"><h2>Service breakdown</h2><input type="search" placeholder="Search table…" aria-label="Search table by service or region" id="query"></div>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Region</th><th>Days</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>Peak daily p95</th><th>Cost (USD)</th></tr></thead><tbody></tbody></table></div>
+<footer>Peak daily p95 is the highest reported daily latency percentile. Missing values are excluded. Select a service to inspect it.</footer></article></div></main>
+<dialog><form method="dialog"><button>Close</button></form><h2>Data notes · full dataset</h2><ul></ul></dialog></body></html>
